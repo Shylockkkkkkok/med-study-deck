@@ -1,0 +1,4 @@
+interface:
+  display_name: "医学复习卡与题库"
+  short_description: "把医学课件和讲义做成可翻卡、可答题的离线 HTML"
+  default_prompt: "使用 $med-study-deck，把这份医学资料做成可离线练习的记忆卡和习题。"
