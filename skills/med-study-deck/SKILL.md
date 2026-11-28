@@ -1,6 +1,6 @@
 ---
 name: med-study-deck
-description: 将医学课程的 PDF、Word（.doc/.docx）、PowerPoint（.ppt/.pptx）资料转成可离线打开的单文件 HTML，包含能翻面自评的记忆卡和可交互批改的习题。适用于解剖、生理、病理、分子与细胞及其他医学生课程的讲义、课件、真题和切片练习。
+description: 将医学课程的 PDF、Word（.doc/.docx）、PowerPoint（.ppt/.pptx）资料转成可离线打开的单文件 HTML，包含能翻面自评的记忆卡和可交互批改的习题。适用于解剖、生理、病理、分子与细胞及其他医学生课程的讲义、课件、真题和切片练习。Also turns medical PDFs, Word documents, and slides into a standalone offline HTML study deck with flip-to-self-check flashcards and auto-graded quizzes; use for anatomy, physiology, pathology, molecular and cell biology, or any medical coursework.
 ---
 
 # 医学复习卡与题库
@@ -28,5 +28,5 @@ description: 将医学课程的 PDF、Word（.doc/.docx）、PowerPoint（.ppt/.
 ## 生成与交付
 
 1. 读 [数据格式](references/deck-format.md)，在临时工作位置写 UTF-8 JSON。选项的是否正确和解析与其文本保存在一起。卡片和习题共享章节名，方便筛选。
-2. 执行 `python <本技能目录>/scripts/audit_deck.py <内容.json>`。处理错误，对每个提示核实后修订或记录保留理由。执行 `python <本技能目录>/scripts/build_deck.py <内容.json> <输出.html>`，由生成器把样式、脚本、资料与题图嵌入文件。
+2. 优先执行 `node <本技能目录>/scripts/deck.mjs audit <内容.json>`；环境中没有 Node.js 时改用 `python <本技能目录>/scripts/audit_deck.py <内容.json>`。处理错误，对每个提示核实后修订或记录保留理由。再执行 `node <本技能目录>/scripts/deck.mjs build <内容.json> <输出.html>`（无 Node.js 时用 `python <本技能目录>/scripts/build_deck.py <内容.json> <输出.html>`），由生成器把样式、脚本、资料与题图嵌入文件。
 3. 用本地浏览器验证输出可打开，抽查翻面、自评、单选、多选、简答、章节切换及进度恢复。记忆卡点「记住了」保存后进入下一张，末张提示；点「再练一次」应当留在原卡并收起答案。交付 HTML 链接，概述卡题数量、实际覆盖和待核项。用户没有请求时，临时 JSON 和提取中间文件可以留在临时目录。

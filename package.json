@@ -1,0 +1,43 @@
+{
+  "name": "med-study-deck",
+  "version": "1.0.0",
+  "description": "Agent skill that turns medical PDFs, Word documents, and slides into offline HTML flashcards and quizzes (医学复习卡与题库). Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, and other agents that read SKILL.md.",
+  "keywords": [
+    "agent-skills",
+    "skill",
+    "claude-code",
+    "codex",
+    "cursor",
+    "medical",
+    "medicine",
+    "med-student",
+    "flashcards",
+    "quiz",
+    "study",
+    "anki",
+    "offline",
+    "education"
+  ],
+  "license": "MIT",
+  "author": "Shylockkkkkkok",
+  "homepage": "https://github.com/Shylockkkkkkok/med-study-deck#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shylockkkkkkok/med-study-deck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Shylockkkkkkok/med-study-deck/issues"
+  },
+  "bin": {
+    "med-study-deck": "bin/install.js"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
