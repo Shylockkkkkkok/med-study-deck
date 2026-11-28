@@ -236,6 +236,25 @@ function update() {
   render(true);
 }
 
+function animationFor(node, keyframes, duration) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  return node.animate?.(keyframes, { duration, easing: "ease-out" });
+}
+
+async function closeCardAnswer(container, back) {
+  const currentHeight = container.getBoundingClientRect().height;
+  const buttonHeight = getComputedStyle(container.querySelector("button")).minHeight;
+  const animation = animationFor(container, [
+    { height: currentHeight + "px", opacity: 1, overflow: "hidden" },
+    { height: buttonHeight, opacity: 0, overflow: "hidden" },
+  ], 190);
+  if (animation) {
+    try { await animation.finished; }
+    catch { return; }
+  }
+  if (container.firstElementChild === back) move(0, "已标记为再练一次，答案已收起。");
+}
+
 function card(container, item, index, hasNext) {
   if (!revealed) {
     container.append(button("翻开答案", () => {
@@ -255,13 +274,20 @@ function card(container, item, index, hasNext) {
   addImage(back, item, "answer");
   addSource(back, item);
   container.append(back);
+  let ratingSubmitted = false;
   assessment(container, progress.cards[index], value => {
+    if (ratingSubmitted) return;
+    ratingSubmitted = true;
     progress.cards[index] = value;
     saveProgress();
     if (value === "again") {
-      move(0, "已标记为再练一次，答案已收起。");
+      closeCardAnswer(container, back);
     } else if (hasNext) {
       move(1, "已记住，进入下一张卡片。");
+      animationFor(get("item"), [
+        { opacity: .55, transform: "translateX(12px)" },
+        { opacity: 1, transform: "translateX(0)" },
+      ], 210);
     } else {
       render(true);
       get("card-status").textContent = "已记住，当前范围没有下一张卡片。";
@@ -387,8 +413,12 @@ function render(focus = false) {
   const topic = get("topic").value;
   const entries = entriesByMode[mode].filter(({ item }) => !topic || item.topic === topic);
   const active = entries[position];
-  get("item").dataset.mode = mode;
-  get("item").hidden = !active;
+  const article = get("item");
+  const activity = get("activity");
+  for (const animation of article.getAnimations?.() ?? []) animation.cancel();
+  for (const animation of activity.getAnimations?.() ?? []) animation.cancel();
+  article.dataset.mode = mode;
+  article.hidden = !active;
   get("empty").hidden = Boolean(active);
   get("paging").hidden = !active;
   get("position").textContent = active ? (position + 1) + " / " + entries.length : "";
@@ -406,7 +436,6 @@ function render(focus = false) {
   get("prompt").textContent = item.prompt;
   get("prompt-image").replaceChildren();
   addImage(get("prompt-image"), item, "prompt");
-  const activity = get("activity");
   activity.replaceChildren();
   if (mode === "cards") card(activity, item, index, position < entries.length - 1);
   else question(activity, item, index);
