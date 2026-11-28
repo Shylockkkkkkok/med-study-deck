@@ -1,4 +1,4 @@
-# 医学复习卡与题库 · med-study-deck
+# med-study-deck
 
 一个通用的 Agent Skill：把医学课程的 PDF、Word 和 PowerPoint 资料整理成可在浏览器离线使用的单文件 HTML，内含分章记忆卡、自动判分的习题和答案解析。
 
